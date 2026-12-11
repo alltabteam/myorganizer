@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyOrganizer Companion — Games, Movies & Books</title>
+<meta name="description" content="Save TMDB, IMDb, Letterboxd, Steam or Google Books titles to your collection. Side panel and JSON export.">
+<style>
+  :root{
+    --accent:#059669; --accent2:#0d9488;
+    --ink:#14101f; --muted:#5c5570; --bg:#faf9fc; --card:#ffffff; --line:#e7e3f2;
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#f2eefc; --muted:#b3aacb; --bg:#120e1d; --card:#1c162e; --line:#322a4d; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+  header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;gap:.75rem;padding:.7rem 1.25rem;max-width:68rem;margin:0 auto}
+  .nav-inner img{width:32px;height:32px;border-radius:8px}
+  .nav-inner .brand{font-weight:700}
+  .nav-inner nav{margin-left:auto;display:flex;gap:1.1rem;flex-wrap:wrap}
+  .nav-inner a{color:var(--muted);text-decoration:none;font-size:.95rem}
+  .nav-inner a:hover{color:var(--ink)}
+  .hero{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:4.5rem 0 3.5rem;text-align:center}
+  .hero img.logo{width:96px;height:96px;border-radius:22px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+  .hero h1{font-size:clamp(2rem,6vw,3.2rem);margin:.9rem 0 .3rem;line-height:1.12}
+  .hero .tag{font-size:clamp(1.05rem,2.5vw,1.35rem);opacity:.92;max-width:40rem;margin:0 auto}
+  .badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem}
+  .badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:.25rem .8rem;border-radius:999px;font-size:.85rem;font-weight:600}
+  .cta-row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem}
+  .btn{display:inline-block;padding:.8rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none}
+  .btn.light{background:#fff;color:var(--accent)}
+  .btn.ghostlight{border:2px solid rgba(255,255,255,.75);color:#fff}
+  section{padding:3rem 0}
+  h2{font-size:1.7rem;margin:0 0 .4rem}
+  .lead{color:var(--muted);max-width:42rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.6rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem}
+  .card .ico{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;margin-bottom:.8rem}
+  .card .ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{margin:.2rem 0 .4rem;font-size:1.05rem}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem;margin-top:1.6rem}
+  figure{margin:0}
+  figure img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 10px 28px rgba(20,10,50,.12)}
+  figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:center}
+  .promo{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-radius:24px;padding:2.4rem;text-align:center}
+  .promo h2{color:#fff}
+  .promo p{opacity:.92;max-width:36rem;margin:.6rem auto 0}
+  .promo .cta-row{margin-top:1.4rem}
+  .promo .btn.outline{border:2px solid rgba(255,255,255,.8);color:#fff}
+  footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.92rem}
+  footer a{color:var(--muted)}
+  .foot-links{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:.8rem}
+  code{background:color-mix(in srgb,var(--accent) 12%,transparent);padding:.08em .35em;border-radius:5px;font-size:.92em}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <img src="assets/icon128.png" alt="" width="32" height="32">
+    <span class="brand">MyOrganizer</span>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#support">Support</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <img class="logo" src="assets/icon128.png" alt="MyOrganizer icon" width="96" height="96">
+    <h1>MyOrganizer</h1>
+    <p class="tag">Games, movies &amp; books — save titles from TMDB, IMDb, Letterboxd, Steam and Google Books to your collection.</p>
+    <div class="badges"><span class="badge">Movies & series</span><span class="badge">Games</span><span class="badge">Books</span><span class="badge">JSON export</span></div>
+    <div class="cta-row">
+      <a class="btn light" href="#screenshots">See it in action</a>
+      <a class="btn ghostlight" href="#features">Explore features</a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="features">
+    <h2>One collection for everything you love</h2>
+    <p class="lead">Films, series, games and books in a single personal library, saved in one click from the pages you already browse.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div>
+        <h3>Save from anywhere</h3>
+        <p>One click on TMDB, IMDb, Letterboxd, Steam or Google Books adds the title to your collection.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+        <h3>Rich details, automatically</h3>
+        <p>Covers and metadata fetched from TMDB, RAWG, Open Library and Google Books.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
+        <h3>Your lists, your rules</h3>
+        <p>Track status, ratings and notes for every film, series, game and book you save.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></div>
+        <h3>Side panel companion</h3>
+        <p>Your collection beside the page you are browsing — no tab switching.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M3 19a2 2 0 012-2h14"/></svg></div>
+        <h3>Books too</h3>
+        <p>Google Books and Open Library lookups bring real editions, covers and details to your shelves.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div>
+        <h3>Export & import</h3>
+        <p>JSON export and import, entirely local. No account needed, ever.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <h2>Screenshots</h2>
+    <p class="lead">Dashboard and popup.</p>
+    <div class="shots">
+      <figure>
+        <img src="assets/01-dashboard.png" alt="MyOrganizer dashboard with the collection" width="1280" height="800">
+        <figcaption>Dashboard — your whole collection at a glance</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/02-popup.png" alt="MyOrganizer popup to save the current title" width="1280" height="800">
+        <figcaption>Popup — save the title you are viewing</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy</h2>
+    <p class="lead">MyOrganizer stores your collection locally and only talks to public metadata services (TMDB, RAWG, Open Library, Google Books) to fetch covers and details for titles you save. Read the full <a href="https://alltabteam.github.io/extensions-privacy/#myorganizer">privacy policy</a>.</p>
+  </section>
+
+  <section>
+    <div class="promo">
+      <h2>More from AllTab</h2>
+      <p><strong>AllTab</strong> is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
+      <div class="cta-row">
+        <a class="btn light" href="https://alltab.pages.dev/">Visit the AllTab website</a>
+        <a class="btn outline" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="support">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://alltabteam.github.io/extensions-privacy/#myorganizer">Privacy policy</a>
+      <a href="https://github.com/alltabteam/myorganizer/issues">Support</a>
+      <a href="https://github.com/alltabteam/myorganizer">Source repository</a>
+      <a href="https://alltab.pages.dev/">AllTab</a>
+    </div>
+    <p>MyOrganizer by AllTab · This page loads no trackers and no third-party resources.</p>
+  </div>
+</footer>
+
+</body>
+</html>
