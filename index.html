@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MyOrganizer Companion — Games, Movies & Books</title>
+<title>MyOrganizer Companion: Games, Movies &amp; Books</title>
 <meta name="description" content="Save TMDB, IMDb, Letterboxd, Steam or Google Books titles to your collection. Side panel and JSON export.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7FBF7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121613">
@@ -11,62 +11,102 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <style>
-  :root{--md-primary:#006D43;--md-on-primary:#FFFFFF;--md-primary-container:#9DDDBB;--md-on-primary-container:#002111;--md-secondary-container:#D3E8DB;--md-on-secondary-container:#0E2016;--md-tertiary-container:#CBE8FF;--md-on-tertiary-container:#00314E;--md-surface:#F7FBF7;--md-surface-container:#ECF4EE;--md-surface-container-high:#E0EDE4;--md-on-surface:#171D19;--md-on-surface-variant:#404943;--md-outline:#707870;--md-outline-variant:#BFC9C1}
-  @media (prefers-color-scheme: dark){:root{--md-primary:#7BD9A8;--md-on-primary:#00391F;--md-primary-container:#00522F;--md-on-primary-container:#9DDDBB;--md-secondary-container:#39483F;--md-on-secondary-container:#D3E8DB;--md-tertiary-container:#2E4A63;--md-on-tertiary-container:#CBE8FF;--md-surface:#121613;--md-surface-container:#1D231F;--md-surface-container-high:#272E29;--md-on-surface:#DDE6DF;--md-on-surface-variant:#BFC9C1;--md-outline:#8C938D;--md-outline-variant:#404943}}
+  :root{
+    --md-primary:#006D43; --md-on-primary:#FFFFFF;
+    --md-primary-container:#9DDDBB; --md-on-primary-container:#002111;
+    --md-secondary-container:#D3E8DB; --md-on-secondary-container:#0E2016;
+    --md-tertiary-container:#CBE8FF; --md-on-tertiary-container:#00314E;
+    --md-surface:#F7FBF7; --md-surface-container:#ECF4EE; --md-surface-container-high:#E0EDE4;
+    --md-on-surface:#171D19; --md-on-surface-variant:#404943;
+    --md-outline:#707870; --md-outline-variant:#BFC9C1;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --md-primary:#7BD9A8; --md-on-primary:#00391F;
+      --md-primary-container:#00522F; --md-on-primary-container:#9DDDBB;
+      --md-secondary-container:#39483F; --md-on-secondary-container:#D3E8DB;
+      --md-tertiary-container:#2E4A63; --md-on-tertiary-container:#CBE8FF;
+      --md-surface:#121613; --md-surface-container:#1D231F; --md-surface-container-high:#272E29;
+      --md-on-surface:#DDE6DF; --md-on-surface-variant:#BFC9C1;
+      --md-outline:#8C938D; --md-outline-variant:#404943;
+    }
+  }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
   body{margin:0;background:var(--md-surface);color:var(--md-on-surface);
     font-family:Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;
-    font-size:16px;line-height:24px;font-weight:400;letter-spacing:.15px}
+    font-size:16px;line-height:24px;letter-spacing:.15px}
   .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
   a{color:var(--md-primary)}
-  /* M3 type scale */
-  .display{font-size:clamp(40px,6vw,57px);line-height:1.12;font-weight:400;letter-spacing:-.25px;margin:0}
+  .display{font-size:clamp(38px,5.2vw,56px);line-height:1.12;font-weight:400;letter-spacing:-.25px;margin:0}
   .headline-m{font-size:28px;line-height:36px;font-weight:400;margin:0}
   .headline-s{font-size:24px;line-height:32px;font-weight:400;margin:0}
-  .title-l{font-size:22px;line-height:28px;font-weight:400;margin:0}
   .title-m{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px;margin:0}
   .body-l{font-size:16px;line-height:24px;letter-spacing:.5px}
   .body-m{font-size:14px;line-height:20px;letter-spacing:.25px}
   .label-l{font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px}
   .onvar{color:var(--md-on-surface-variant)}
-  /* App bar */
   header.topbar{position:sticky;top:0;z-index:10;background:var(--md-surface);border-bottom:1px solid var(--md-outline-variant)}
-  .topbar-in{display:flex;align-items:center;gap:12px;height:64px}
+  .topbar-in{display:flex;align-items:center;gap:12px;min-height:64px;padding-top:8px;padding-bottom:8px}
   .topbar-in img{width:36px;height:36px;border-radius:10px}
-  .topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  .topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
   .topbar nav a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 12px;border-radius:9999px}
   .topbar nav a:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
-  /* Buttons (M3) */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 24px;border-radius:9999px;
-    font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;text-decoration:none;white-space:nowrap}
+    font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;font-family:inherit}
   .btn.filled{background:var(--md-primary);color:var(--md-on-primary)}
-  .btn.filled:hover{box-shadow:0 1px 2px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.12)}
   .btn.tonal{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
-  .btn.outlined{background:transparent;color:var(--md-primary);border:1px solid var(--md-outline)}
   .btn.on-tonal-outlined{background:transparent;color:var(--md-on-primary-container);border:1px solid var(--md-on-primary-container)}
   .btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-  /* Chips */
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--md-outline-variant);
+  .chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border:1px solid var(--md-outline-variant);
     border-radius:8px;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;color:var(--md-on-surface-variant)}
-  .chip svg{width:18px;height:18px;stroke:var(--md-primary);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  /* Hero: tonal container, left aligned */
+  .chip svg{width:18px;height:18px;stroke:var(--md-primary);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
   .hero{margin-top:32px}
   .hero-box{background:var(--md-surface-container);border-radius:28px;padding:48px 40px;
-    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-  @media (max-width:900px){.hero-box{grid-template-columns:1fr;padding:32px 24px}}
-  .hero-box .eyebrow{color:var(--md-primary)}
+    display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:start}
+  @media (max-width:920px){.hero-box{grid-template-columns:1fr;padding:32px 24px}}
+  .hero-box .eyebrow-row{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .hero-box .eyebrow-row .chip{background:var(--md-surface)}
   .hero-box .tag{margin:16px 0 0;max-width:34rem}
   .hero-box .btn-row{margin-top:28px}
-  .hero-box .chips{margin-top:24px}
+  .hero-box .chips{margin-top:28px}
   .hero-shot{margin:0}
   .hero-shot img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--md-outline-variant);
     box-shadow:0 1px 2px rgba(0,0,0,.14),0 8px 24px rgba(0,0,0,.10)}
-  /* Sections */
-  section{padding:80px 0 0}
+  section{padding:88px 0 0}
   .section-head{max-width:44rem;margin-bottom:36px}
   .section-head .body-l{margin:12px 0 0}
-  /* Cards: outlined, medium shape */
+  /* Shelf */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .fchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:8px;cursor:pointer;
+    border:1px solid var(--md-outline-variant);background:transparent;color:var(--md-on-surface-variant);
+    font-family:inherit;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px}
+  .fchip svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+  .fchip[aria-pressed="true"]{background:var(--md-secondary-container);color:var(--md-on-secondary-container);border-color:transparent}
+  .fchip[aria-pressed="true"] svg{visibility:visible}
+  .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:1000px){.shelf{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.shelf{grid-template-columns:1fr}}
+  .item{background:var(--md-surface);border:1px solid var(--md-outline-variant);border-radius:16px;overflow:hidden}
+  .item .cover{height:118px;display:flex;align-items:flex-end;padding:16px;position:relative}
+  .item .cover .big{font-size:52px;line-height:1;font-weight:700;opacity:.9}
+  .item .cover .tic{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:9999px;background:var(--md-surface);
+    display:flex;align-items:center;justify-content:center}
+  .item .cover .tic svg{width:19px;height:19px;stroke:var(--md-on-surface);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .item .c1{background:var(--md-primary-container);color:var(--md-on-primary-container)}
+  .item .c2{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+  .item .c3{background:var(--md-tertiary-container);color:var(--md-on-tertiary-container)}
+  .item .meta{padding:14px 16px 16px}
+  .item .meta h3{margin:0 0 2px}
+  .item .meta .subline{margin:0}
+  .item .foot{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .stars{color:#B7791F;letter-spacing:2px;font-size:15px}
+  .status{margin-left:auto;font-size:12px;font-weight:500;line-height:16px;border:1px solid var(--md-outline-variant);
+    border-radius:9999px;padding:3px 10px;color:var(--md-on-surface-variant)}
+  .item.hidden-item{display:none}
+  /* Feature cards */
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   @media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:640px){.cards{grid-template-columns:1fr}}
@@ -76,24 +116,31 @@
   .card .ico svg{width:22px;height:22px;stroke:var(--md-on-secondary-container);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .card h3{margin:2px 0 6px}
   .card p{margin:0}
-  /* Screenshots */
-  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+  .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media (max-width:800px){.shots{grid-template-columns:1fr}}
   .shot{margin:0}
   .shot img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--md-outline-variant)}
-  .shot figcaption{margin-top:10px;text-align:left}
-  /* AllTab promo */
-  .promo{background:var(--md-primary-container);color:var(--md-on-primary-container);border-radius:28px;padding:44px 40px}
+  .shot figcaption{margin-top:10px;text-align:center}
+  .promo{background:var(--md-primary-container);color:var(--md-on-primary-container);border-radius:28px;padding:44px 40px;text-align:center}
   @media (max-width:640px){.promo{padding:32px 24px}}
-  .promo .body-l{max-width:38rem;margin:12px 0 0}
-  .promo .btn-row{margin-top:24px}
+  .promo .body-l{max-width:38rem;margin:12px auto 0}
+  .promo .btn-row{margin-top:24px;justify-content:center}
   .promo .filled{background:var(--md-primary);color:var(--md-on-primary)}
-  /* Footer */
   footer{margin-top:96px;background:var(--md-surface-container);border-top:1px solid var(--md-outline-variant)}
   .foot-in{padding:32px 0 40px}
-  .foot-links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .foot-links a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 12px;border-radius:9999px}
-  .foot-links a:hover{background:var(--md-surface-container-high)}
-  @media (max-width:640px){ section{padding-top:56px} footer{margin-top:64px} }
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+  @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+  .foot-brand{display:flex;align-items:center;gap:12px}
+  .foot-brand img{width:36px;height:36px;border-radius:10px}
+  .foot-col h3{margin:0 0 10px}
+  .foot-col a{display:block;padding:4px 0;color:var(--md-on-surface-variant);text-decoration:none}
+  .foot-col a:hover{color:var(--md-primary);text-decoration:underline}
+  .foot-bottom{border-top:1px solid var(--md-outline-variant);margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media (max-width:640px){
+    section{padding-top:56px} footer{margin-top:64px}
+    .topbar nav a.label-l{display:none}
+  }
 </style>
 </head>
 <body>
@@ -103,8 +150,8 @@
     <img src="assets/favicon-32.png" alt="" width="36" height="36">
     <span class="title-m">MyOrganizer</span>
     <nav>
+      <a class="label-l" href="#shelf">Shelf</a>
       <a class="label-l" href="#features">Features</a>
-      <a class="label-l" href="#screenshots">Screenshots</a>
       <a class="label-l" href="#privacy">Privacy</a>
       <a class="label-l" href="#support">Support</a>
     </nav>
@@ -116,14 +163,21 @@
   <div class="hero">
     <div class="hero-box">
       <div>
-        <p class="eyebrow label-l">Games, movies & books</p>
-        <h1 class="display">MyOrganizer</h1>
-        <p class="tag body-l onvar">Save titles from TMDB, IMDb, Letterboxd, Steam and Google Books to one personal collection.</p>
+        <div class="eyebrow-row">
+          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Games, movies &amp; books</span>
+        </div>
+        <h1 class="display">One shelf for everything you love.</h1>
+        <p class="tag body-l onvar">Save titles from TMDB, IMDb, Letterboxd, Steam and Google Books to a single personal collection, with covers, ratings and notes, in your side panel.</p>
         <div class="btn-row">
-          <a class="btn filled" href="#screenshots">See it in action</a>
+          <a class="btn filled" href="#shelf">Browse the shelf</a>
           <a class="btn tonal" href="#features">Explore features</a>
         </div>
-        <div class="chips"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Movies & series</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Games</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Books</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>JSON export</span></div>
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Movies &amp; series</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Games</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Books</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>JSON export</span>
+        </div>
       </div>
       <figure class="hero-shot">
         <img src="assets/01-dashboard.png" alt="MyOrganizer dashboard with the collection" width="1280" height="800">
@@ -131,52 +185,91 @@
     </div>
   </div>
 
+  <section id="shelf">
+    <div class="section-head">
+      <h2 class="headline-m">A shelf that organizes itself</h2>
+      <p class="body-l onvar">An example of how a collection feels. Filter it by type, in the extension, these are your real films, games and books.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by media type">
+      <button type="button" class="fchip" data-filter="all" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>All</button>
+      <button type="button" class="fchip" data-filter="film" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Films &amp; series</button>
+      <button type="button" class="fchip" data-filter="game" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Games</button>
+      <button type="button" class="fchip" data-filter="book" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Books</button>
+    </div>
+    <div class="shelf" id="shelfGrid">
+      <article class="item" data-type="film">
+        <div class="cover c1"><span class="big" aria-hidden="true">D</span><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span></div>
+        <div class="meta"><h3 class="title-m">Dune: Part Two</h3><p class="subline body-m onvar">2024 · Sci-fi · TMDB</p><div class="foot"><span class="stars" aria-label="Rated 5 out of 5">★★★★★</span><span class="status">Watched</span></div></div>
+      </article>
+      <article class="item" data-type="game">
+        <div class="cover c2"><span class="big" aria-hidden="true">B</span><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M12 13v3M9 21h6M12 16v5"/></svg></span></div>
+        <div class="meta"><h3 class="title-m">Baldur’s Gate 3</h3><p class="subline body-m onvar">2023 · RPG · Steam</p><div class="foot"><span class="stars" aria-label="Rated 5 out of 5">★★★★★</span><span class="status">Playing</span></div></div>
+      </article>
+      <article class="item" data-type="book">
+        <div class="cover c3"><span class="big" aria-hidden="true">N</span><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M3 19a2 2 0 012-2h14"/></svg></span></div>
+        <div class="meta"><h3 class="title-m">The Name of the Wind</h3><p class="subline body-m onvar">2007 · Fantasy · Google Books</p><div class="foot"><span class="stars" aria-label="Rated 4 out of 5">★★★★☆</span><span class="status">Reading</span></div></div>
+      </article>
+      <article class="item" data-type="film">
+        <div class="cover c3"><span class="big" aria-hidden="true">P</span><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span></div>
+        <div class="meta"><h3 class="title-m">Past Lives</h3><p class="subline body-m onvar">2023 · Drama · Letterboxd</p><div class="foot"><span class="stars" aria-label="Rated 4 out of 5">★★★★☆</span><span class="status">Watchlist</span></div></div>
+      </article>
+      <article class="item" data-type="game">
+        <div class="cover c1"><span class="big" aria-hidden="true">H</span><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M12 13v3M9 21h6M12 16v5"/></svg></span></div>
+        <div class="meta"><h3 class="title-m">Hades II</h3><p class="subline body-m onvar">2024 · Roguelike · Steam</p><div class="foot"><span class="stars" aria-label="Rated 4 out of 5">★★★★☆</span><span class="status">Playing</span></div></div>
+      </article>
+      <article class="item" data-type="book">
+        <div class="cover c2"><span class="big" aria-hidden="true">K</span><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M3 19a2 2 0 012-2h14"/></svg></span></div>
+        <div class="meta"><h3 class="title-m">Klara and the Sun</h3><p class="subline body-m onvar">2021 · Fiction · Open Library</p><div class="foot"><span class="stars" aria-label="Rated 5 out of 5">★★★★★</span><span class="status">Finished</span></div></div>
+      </article>
+    </div>
+  </section>
+
   <section id="features">
     <div class="section-head">
-      <h2 class="headline-m">One collection for everything you love</h2>
-      <p class="body-l onvar">Films, series, games and books in a single personal library, saved in one click from the pages you already browse.</p>
+      <h2 class="headline-m">Save once, find it forever</h2>
+      <p class="body-l onvar">One click on the pages you already browse adds the title with its cover and details.</p>
     </div>
     <div class="cards">
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div>
         <div>
-          <h3>Save from anywhere</h3>
-          <p>One click on TMDB, IMDb, Letterboxd, Steam or Google Books adds the title to your collection.</p>
+          <h3 class="title-m">Save from anywhere</h3>
+          <p class="body-m onvar">One click on TMDB, IMDb, Letterboxd, Steam or Google Books adds the title to your collection.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
         <div>
-          <h3>Rich details, automatically</h3>
-          <p>Covers and metadata fetched from TMDB, RAWG, Open Library and Google Books.</p>
+          <h3 class="title-m">Rich details, automatically</h3>
+          <p class="body-m onvar">Covers and metadata fetched from TMDB, RAWG, Open Library and Google Books.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
         <div>
-          <h3>Your lists, your rules</h3>
-          <p>Track status, ratings and notes for every film, series, game and book you save.</p>
+          <h3 class="title-m">Your lists, your rules</h3>
+          <p class="body-m onvar">Track status, ratings and notes for every film, series, game and book you save.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></div>
         <div>
-          <h3>Side panel companion</h3>
-          <p>Your collection beside the page you are browsing — no tab switching.</p>
+          <h3 class="title-m">Side panel companion</h3>
+          <p class="body-m onvar">Your collection beside the page you are browsing, no tab switching.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M3 19a2 2 0 012-2h14"/></svg></div>
         <div>
-          <h3>Books too</h3>
-          <p>Google Books and Open Library lookups bring real editions, covers and details to your shelves.</p>
+          <h3 class="title-m">Books too</h3>
+          <p class="body-m onvar">Google Books and Open Library lookups bring real editions, covers and details to your shelves.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div>
         <div>
-          <h3>Export & import</h3>
-          <p>JSON export and import, entirely local. No account needed, ever.</p>
+          <h3 class="title-m">Export &amp; import</h3>
+          <p class="body-m onvar">JSON export and import, entirely local. No account needed, ever.</p>
         </div>
       </div>
     </div>
@@ -190,11 +283,11 @@
     <div class="shots">
       <figure class="shot">
         <img src="assets/01-dashboard.png" alt="MyOrganizer dashboard with the collection" width="1280" height="800" loading="lazy">
-        <figcaption>Dashboard — your whole collection at a glance</figcaption>
+        <figcaption class="label-l onvar">Dashboard, your whole collection at a glance</figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/02-popup.png" alt="MyOrganizer popup to save the current title" width="1280" height="800" loading="lazy">
-        <figcaption>Popup — save the title you are viewing</figcaption>
+        <figcaption class="label-l onvar">Popup, save the title you are viewing</figcaption>
       </figure>
     </div>
   </section>
@@ -209,10 +302,11 @@
   <section>
     <div class="promo">
       <h2 class="headline-s">More from AllTab</h2>
-      <p class="body-l"><strong>AllTab</strong> is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
+      <p class="body-l">AllTab is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
       <div class="btn-row">
         <a class="btn filled" href="https://alltab.pages.dev/">Visit the AllTab website</a>
         <a class="btn on-tonal-outlined" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
+        <a class="btn on-tonal-outlined" href="https://alltab.pages.dev/donate.html">♥ Donate to AllTab</a>
       </div>
     </div>
   </section>
@@ -221,15 +315,57 @@
 
 <footer id="support">
   <div class="wrap foot-in">
-    <div class="foot-links">
-      <a class="label-l" href="https://alltabteam.github.io/extensions-privacy/#myorganizer">Privacy policy</a>
-      <a class="label-l" href="https://github.com/alltabteam/myorganizer/issues">Support</a>
-      <a class="label-l" href="https://github.com/alltabteam/myorganizer">Source repository</a>
-      <a class="label-l" href="https://alltab.pages.dev/">AllTab</a>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="assets/favicon-32.png" alt="" width="36" height="36">
+          <span class="title-m">MyOrganizer</span>
+        </div>
+        <p class="body-m onvar" style="margin:12px 0 0;max-width:20rem">Games, movies and books, one personal collection in your side panel.</p>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">Explore</h3>
+        <a class="body-m" href="#shelf">Shelf</a>
+        <a class="body-m" href="#features">Features</a>
+        <a class="body-m" href="#screenshots">Screenshots</a>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">AllTab</h3>
+        <a class="body-m" href="https://alltab.pages.dev/">AllTab website</a>
+        <a class="body-m" href="https://alltab.pages.dev/donate.html">Donate to AllTab</a>
+        <a class="body-m" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
+        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/">All extensions</a>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">Support</h3>
+        <a class="body-m" href="https://alltab.pages.dev/">Contact AllTab</a>
+        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/#myorganizer">Privacy policy</a>
+      </div>
     </div>
-    <p class="body-m onvar">MyOrganizer by AllTab · This page loads no trackers and no third-party resources.</p>
+    <div class="foot-bottom">
+      <span class="body-m onvar">© 2026 AllTab</span>
+      <span class="body-m onvar">No trackers · No third-party resources</span>
+    </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.fchip'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      var f = chip.getAttribute('data-filter');
+      items.forEach(function (it) {
+        var show = f === 'all' || it.getAttribute('data-type') === f;
+        it.classList.toggle('hidden-item', !show);
+      });
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
