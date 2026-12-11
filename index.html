@@ -89,16 +89,16 @@
   .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   @media (max-width:1000px){.shelf{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:640px){.shelf{grid-template-columns:1fr}}
-  .item{background:var(--md-surface);border:1px solid var(--md-outline-variant);border-radius:16px;overflow:hidden}
-  .item .cover{height:150px;position:relative;overflow:hidden}
-  .item .cover svg.art{width:100%;height:100%;display:block}
+  .item{display:flex;background:var(--md-surface);border:1px solid var(--md-outline-variant);border-radius:16px;overflow:hidden}
+  .item .cover{flex:0 0 104px;position:relative;overflow:hidden;background:var(--md-surface-container-high)}
+  .item .cover img.art{width:100%;height:100%;object-fit:cover;display:block;min-height:168px}
   .item .cover .tic{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:9999px;background:var(--md-surface);
     display:flex;align-items:center;justify-content:center}
   .item .cover .tic svg{width:19px;height:19px;stroke:var(--md-on-surface);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .item .c1{background:var(--md-primary-container);color:var(--md-on-primary-container)}
   .item .c2{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
   .item .c3{background:var(--md-tertiary-container);color:var(--md-on-tertiary-container)}
-  .item .meta{padding:14px 16px 16px}
+  .item .meta{padding:16px;flex:1;min-width:0}
   .item .meta h3{margin:0 0 2px}
   .item .meta .subline{margin:0}
   .item .foot{display:flex;align-items:center;gap:10px;margin-top:10px}
@@ -198,27 +198,27 @@
     </div>
     <div class="shelf" id="shelfGrid">
       <article class="item" data-type="film">
-        <div class="cover"><svg class="art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="#2B1A12"/><circle cx="302" cy="52" r="26" fill="#E8B34B"/><circle cx="338" cy="38" r="9" fill="#F5E7C8"/><circle cx="54" cy="36" r="5" fill="#F5E7C8"/><path d="M0 132 C110 84 250 118 400 74 L400 200 L0 200 Z" fill="#8A5A2B"/><path d="M0 160 C130 116 270 146 400 110 L400 200 L0 200 Z" fill="#C98A3D"/><path d="M0 184 C150 150 280 172 400 148 L400 200 L0 200 Z" fill="#E8B34B"/></svg><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span></div>
+        <div class="cover"><img class="art" src="assets/covers/dune2.jpg" alt="Dune: Part Two poster" loading="lazy"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span></div>
         <div class="meta"><h3 class="title-m">Dune: Part Two</h3><p class="subline body-m onvar">2024 · Sci-fi · TMDB</p><div class="foot"><span class="stars" aria-label="Rated 5 out of 5">★★★★★</span><span class="status">Watched</span></div></div>
       </article>
       <article class="item" data-type="game">
-        <div class="cover"><svg class="art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="#2A0E1E"/><polygon points="200,28 262,64 262,136 200,172 138,136 138,64" fill="#7E1B38" stroke="#FFD8E4" stroke-width="2.5"/><path d="M200 28 L200 100 M262 64 L200 100 M262 136 L200 100 M200 172 L200 100 M138 136 L200 100 M138 64 L200 100" stroke="#FFD8E4" stroke-width="1.6" fill="none"/><circle cx="200" cy="100" r="17" fill="#FFD8E4"/><circle cx="96" cy="52" r="3" fill="#E8B34B"/><circle cx="312" cy="148" r="3" fill="#E8B34B"/><circle cx="332" cy="44" r="2.4" fill="#FFD8E4"/></svg><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M12 13v3M9 21h6M12 16v5"/></svg></span></div>
+        <div class="cover"><img class="art" src="assets/covers/bg3.jpg" alt="Baldur's Gate 3 cover art" loading="lazy"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M12 13v3M9 21h6M12 16v5"/></svg></span></div>
         <div class="meta"><h3 class="title-m">Baldur’s Gate 3</h3><p class="subline body-m onvar">2023 · RPG · Steam</p><div class="foot"><span class="stars" aria-label="Rated 5 out of 5">★★★★★</span><span class="status">Playing</span></div></div>
       </article>
       <article class="item" data-type="book">
-        <div class="cover"><svg class="art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="#0E2A38"/><path d="M20 150 C110 60 250 190 360 66" stroke="#CBE8FF" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 176 C140 100 260 200 372 104" stroke="#7BD9A8" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M86 120 C120 84 176 84 202 116 C176 150 118 152 86 120 Z" fill="#CBE8FF" opacity=".85"/><circle cx="330" cy="52" r="4" fill="#CBE8FF"/><circle cx="66" cy="58" r="3" fill="#7BD9A8"/></svg><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M3 19a2 2 0 012-2h14"/></svg></span></div>
+        <div class="cover"><img class="art" src="assets/covers/name-of-the-wind.jpg" alt="The Name of the Wind book cover" loading="lazy"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M3 19a2 2 0 012-2h14"/></svg></span></div>
         <div class="meta"><h3 class="title-m">The Name of the Wind</h3><p class="subline body-m onvar">2007 · Fantasy · Google Books</p><div class="foot"><span class="stars" aria-label="Rated 4 out of 5">★★★★☆</span><span class="status">Reading</span></div></div>
       </article>
       <article class="item" data-type="film">
-        <div class="cover"><svg class="art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="#1D2733"/><circle cx="150" cy="104" r="52" fill="none" stroke="#D3E8DB" stroke-width="5"/><circle cx="252" cy="104" r="52" fill="none" stroke="#FFD8E4" stroke-width="5"/><path d="M150 38 C190 16 220 16 252 40" stroke="#CBE8FF" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/><circle cx="300" cy="150" r="4" fill="#CBE8FF"/></svg><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span></div>
+        <div class="cover"><img class="art" src="assets/covers/past-lives.png" alt="Past Lives film poster" loading="lazy"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span></div>
         <div class="meta"><h3 class="title-m">Past Lives</h3><p class="subline body-m onvar">2023 · Drama · Letterboxd</p><div class="foot"><span class="stars" aria-label="Rated 4 out of 5">★★★★☆</span><span class="status">Watchlist</span></div></div>
       </article>
       <article class="item" data-type="game">
-        <div class="cover"><svg class="art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="#20080D"/><path d="M200 176 C132 124 142 58 200 16 C258 58 268 124 200 176 Z" fill="#B33A1F"/><path d="M200 168 C158 128 164 82 200 46 C236 82 242 128 200 168 Z" fill="#E8842C"/><path d="M200 156 C178 130 182 102 200 78 C218 102 222 130 200 156 Z" fill="#F5C15C"/><circle cx="96" cy="60" r="3.4" fill="#E8842C"/><circle cx="306" cy="84" r="2.6" fill="#F5C15C"/><circle cx="322" cy="44" r="2" fill="#E8842C"/></svg><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M12 13v3M9 21h6M12 16v5"/></svg></span></div>
+        <div class="cover"><img class="art" src="assets/covers/hades2.jpg" alt="Hades II cover art" loading="lazy"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M12 13v3M9 21h6M12 16v5"/></svg></span></div>
         <div class="meta"><h3 class="title-m">Hades II</h3><p class="subline body-m onvar">2024 · Roguelike · Steam</p><div class="foot"><span class="stars" aria-label="Rated 4 out of 5">★★★★☆</span><span class="status">Playing</span></div></div>
       </article>
       <article class="item" data-type="book">
-        <div class="cover"><svg class="art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="#FFF1D4"/><circle cx="200" cy="112" r="34" fill="#E8A33D"/><g stroke="#E8A33D" stroke-width="6" stroke-linecap="round"><path d="M200 48 V64M200 160 V176M136 112 H152M248 112 H264M155 67 L166 78M234 146 L245 157M245 67 L234 78M166 146 L155 157"/></g><path d="M0 176 L400 176" stroke="#8A5A2B" stroke-width="5"/><circle cx="76" cy="52" r="3.5" fill="#8A5A2B"/><circle cx="326" cy="44" r="2.6" fill="#8A5A2B"/></svg><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M3 19a2 2 0 012-2h14"/></svg></span></div>
+        <div class="cover"><img class="art" src="assets/covers/klara.jpg" alt="Klara and the Sun book cover" loading="lazy"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M3 19a2 2 0 012-2h14"/></svg></span></div>
         <div class="meta"><h3 class="title-m">Klara and the Sun</h3><p class="subline body-m onvar">2021 · Fiction · Open Library</p><div class="foot"><span class="stars" aria-label="Rated 5 out of 5">★★★★★</span><span class="status">Finished</span></div></div>
       </article>
     </div>
